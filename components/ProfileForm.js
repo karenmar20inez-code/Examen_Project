@@ -1,0 +1,114 @@
+function ProfileForm({ onSubmit, initialData }) {
+  try {
+    const [formData, setFormData] = React.useState(initialData || {
+      name: '',
+      goals: '',
+      objectives: '',
+      skills: '',
+      development: '',
+      profileImage: ''
+    });
+
+    const [errors, setErrors] = React.useState({});
+
+    const handleChange = (field, value) => {
+      setFormData(prev => ({ ...prev, [field]: value }));
+      if (errors[field]) {
+        setErrors(prev => ({ ...prev, [field]: '' }));
+      }
+    };
+
+    const validate = () => {
+      const newErrors = {};
+      if (!formData.name.trim()) newErrors.name = 'El nombre es requerido';
+      if (!formData.goals.trim()) newErrors.goals = 'Las metas son requeridas';
+      if (!formData.objectives.trim()) newErrors.objectives = 'Los objetivos son requeridos';
+      if (!formData.skills.trim()) newErrors.skills = 'Las habilidades son requeridas';
+      if (!formData.development.trim()) newErrors.development = 'El desarrollo profesional es requerido';
+      return newErrors;
+    };
+
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      const newErrors = validate();
+      if (Object.keys(newErrors).length === 0) {
+        onSubmit(formData);
+      } else {
+        setErrors(newErrors);
+      }
+    };
+
+    return (
+      <div className="card max-w-4xl mx-auto" data-name="profile-form" data-file="components/ProfileForm.js">
+        <div className="mb-6">
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent mb-2">Perfil Profesional</h2>
+          <p className="text-[var(--text-secondary)]">Completa tu información para recibir recomendaciones personalizadas</p>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Nombre Completo</label>
+            <input
+              type="text"
+              value={formData.name}
+              onChange={(e) => handleChange('name', e.target.value)}
+              className="input-field"
+              placeholder="Ej: Juan Pérez"
+            />
+            {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Objetivos Profesionales</label>
+            <textarea
+              value={formData.objectives}
+              onChange={(e) => handleChange('objectives', e.target.value)}
+              className="input-field min-h-24"
+              placeholder="Describe tus objetivos profesionales a corto y largo plazo"
+            />
+            {errors.objectives && <p className="text-red-500 text-sm mt-1">{errors.objectives}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Metas</label>
+            <textarea
+              value={formData.goals}
+              onChange={(e) => handleChange('goals', e.target.value)}
+              className="input-field min-h-24"
+              placeholder="¿Qué metas específicas quieres alcanzar?"
+            />
+            {errors.goals && <p className="text-red-500 text-sm mt-1">{errors.goals}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Habilidades</label>
+            <textarea
+              value={formData.skills}
+              onChange={(e) => handleChange('skills', e.target.value)}
+              className="input-field min-h-24"
+              placeholder="Lista tus habilidades principales separadas por comas"
+            />
+            {errors.skills && <p className="text-red-500 text-sm mt-1">{errors.skills}</p>}
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Desarrollo Profesional</label>
+            <textarea
+              value={formData.development}
+              onChange={(e) => handleChange('development', e.target.value)}
+              className="input-field min-h-24"
+              placeholder="Describe tu experiencia y desarrollo profesional"
+            />
+            {errors.development && <p className="text-red-500 text-sm mt-1">{errors.development}</p>}
+          </div>
+
+          <button type="submit" className="btn-primary w-full">
+            Generar Perfil Profesional
+          </button>
+        </form>
+      </div>
+    );
+  } catch (error) {
+    console.error('ProfileForm component error:', error);
+    return null;
+  }
+}
