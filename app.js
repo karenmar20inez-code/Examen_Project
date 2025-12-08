@@ -77,6 +77,7 @@ function App() {
 
     const handleProfileSubmit = (profileData) => {
       setUserData(profileData);
+      setIsLoggedIn(true);
       localStorage.setItem('userProfile', JSON.stringify(profileData));
       setCurrentView('recommendations');
     };

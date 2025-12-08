@@ -6,14 +6,14 @@ function Footer({ sidebarOpen }) {
         data-name="footer" 
         data-file="components/Footer.js"
       >
-        <div className="w-full flex justify-center px-8">
-          <div className="flex flex-col items-center justify-center gap-8 text-center max-w-2xl">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="flex flex-col items-center justify-center gap-8 text-center">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--primary-color)] to-[var(--accent-color)] flex items-center justify-center shadow-md">
+              <div className="w-10 h-10 rounded-lg bg-[var(--primary-color)] flex items-center justify-center shadow-md">
                 <div className="icon-rocket text-xl text-white"></div>
               </div>
               <div>
-                <h3 className="font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent">CareerBoost</h3>
+                <h3 className="font-bold text-[var(--primary-color)]">CareerBoost</h3>
                 <p className="text-xs text-[var(--text-secondary)]">Tu Impulso Profesional</p>
               </div>
             </div>
@@ -23,14 +23,14 @@ function Footer({ sidebarOpen }) {
                 href="https://instagram.com/careerboost" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="social-link bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-md hover:shadow-lg"
+                className="social-link bg-[var(--primary-color)] text-white shadow-md hover:shadow-lg hover:bg-[var(--accent-color)]"
                 aria-label="Instagram"
               >
                 <div className="icon-instagram text-xl"></div>
               </a>
               <a 
                 href="mailto:contacto@careerboost.com"
-                className="social-link bg-gradient-to-br from-[var(--primary-color)] to-[var(--accent-color)] text-white shadow-md hover:shadow-lg"
+                className="social-link bg-[var(--secondary-color)] text-white shadow-md hover:shadow-lg hover:bg-[var(--primary-color)]"
                 aria-label="Email"
               >
                 <div className="icon-mail text-xl"></div>

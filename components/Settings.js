@@ -13,7 +13,7 @@ function Settings({ userData, onUpdate }) {
     return (
       <div className="max-w-4xl mx-auto" data-name="settings" data-file="components/Settings.js">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent mb-2">Configuración</h2>
+          <h2 className="text-3xl font-bold text-[var(--primary-color)] mb-2">Configuración</h2>
           <p className="text-[var(--text-secondary)]">Personaliza tu experiencia en CareerBoost</p>
         </div>
 

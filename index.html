@@ -20,9 +20,9 @@
     <style type="text/tailwindcss">
     @layer theme {
         :root {
-            --primary-color: #ff6b6b;
-            --secondary-color: #ffe66d;
-            --accent-color: #4ecdc4;
+            --primary-color: #3b82f6;
+            --secondary-color: #60a5fa;
+            --accent-color: #2563eb;
             --text-primary: #2d3436;
             --text-secondary: #636e72;
             --bg-primary: #ffffff;
@@ -53,10 +53,10 @@
 
     @layer components {
         .btn-primary {
-            @apply bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95;
+            @apply bg-[var(--primary-color)] text-white px-6 py-3 rounded-lg font-medium hover:bg-[var(--accent-color)] transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95;
         }
         .btn-secondary {
-            @apply bg-[var(--secondary-color)] text-[var(--text-primary)] px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all shadow-sm hover:scale-105 active:scale-95;
+            @apply bg-[var(--secondary-color)] text-white px-6 py-3 rounded-lg font-medium hover:bg-[var(--primary-color)] transition-all shadow-sm hover:scale-105 active:scale-95;
         }
         .input-field {
             @apply w-full px-4 py-3 border-2 border-[var(--border-color)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--accent-color)] focus:border-[var(--accent-color)] transition-all bg-[var(--bg-primary)] text-[var(--text-primary)];

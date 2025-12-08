@@ -29,7 +29,7 @@ function CVGenerator({ userData }) {
       <div data-name="cv-generator" data-file="components/CVGenerator.js">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent mb-1">Curriculum Vitae</h2>
+            <h2 className="text-3xl font-bold text-[var(--primary-color)] mb-1">Curriculum Vitae</h2>
             <p className="text-[var(--text-secondary)]">Tu perfil profesional listo para descargar</p>
           </div>
           <button onClick={handleDownload} className="btn-primary flex items-center gap-2">
@@ -40,7 +40,7 @@ function CVGenerator({ userData }) {
 
         <div className="bg-white rounded-xl shadow-2xl max-w-4xl mx-auto overflow-hidden">
           {/* Header Section with Gradient Background */}
-          <div className="bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] px-8 py-10">
+          <div className="bg-[var(--primary-color)] px-8 py-10">
             <div className="flex items-start gap-8">
               <div className="flex-shrink-0">
                 <div className="relative">
@@ -94,7 +94,7 @@ function CVGenerator({ userData }) {
             {/* Professional Objectives */}
             <div>
               <div className="flex items-center gap-3 mb-4 pb-2 border-b-2 border-gray-200">
-                <div className="w-10 h-10 rounded-lg bg-[var(--secondary-color)] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
                   <div className="icon-target text-xl text-[var(--primary-color)]"></div>
                 </div>
                 <h3 className="text-xl font-bold text-[var(--text-primary)]">Objetivos Profesionales</h3>
@@ -105,15 +105,15 @@ function CVGenerator({ userData }) {
             {/* Skills */}
             <div>
               <div className="flex items-center gap-3 mb-4 pb-2 border-b-2 border-gray-200">
-                <div className="w-10 h-10 rounded-lg bg-[var(--secondary-color)] flex items-center justify-center">
-                  <div className="icon-award text-xl text-[var(--accent-color)]"></div>
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                  <div className="icon-award text-xl text-[var(--primary-color)]"></div>
                 </div>
                 <h3 className="text-xl font-bold text-[var(--text-primary)]">Competencias Clave</h3>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3 pl-13">
                 {cvData.skills.map((skill, idx) => (
-                  <div key={idx} className="flex items-center gap-2 bg-gray-50 px-4 py-3 rounded-lg border-l-4 border-[var(--accent-color)]">
-                    <div className="icon-check-circle text-base text-[var(--accent-color)]"></div>
+                  <div key={idx} className="flex items-center gap-2 bg-gray-50 px-4 py-3 rounded-lg border-l-4 border-[var(--primary-color)]">
+                    <div className="icon-check-circle text-base text-[var(--primary-color)]"></div>
                     <span className="font-medium text-[var(--text-primary)]">{skill}</span>
                   </div>
                 ))}
@@ -123,7 +123,7 @@ function CVGenerator({ userData }) {
             {/* Professional Development */}
             <div>
               <div className="flex items-center gap-3 mb-4 pb-2 border-b-2 border-gray-200">
-                <div className="w-10 h-10 rounded-lg bg-[var(--secondary-color)] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
                   <div className="icon-briefcase text-xl text-[var(--primary-color)]"></div>
                 </div>
                 <h3 className="text-xl font-bold text-[var(--text-primary)]">Experiencia y Desarrollo</h3>

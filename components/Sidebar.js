@@ -30,7 +30,7 @@ function Sidebar({ isOpen, currentView, onViewChange, hasProfile }) {
                   disabled={item.disabled}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all hover:scale-105 active:scale-95 ${
                     currentView === item.id 
-                      ? 'bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] text-white shadow-md' 
+                      ? 'bg-[var(--primary-color)] text-white shadow-md' 
                       : item.disabled 
                         ? 'text-gray-400 cursor-not-allowed hover:scale-100' 
                         : 'text-[var(--text-primary)] hover:bg-[var(--secondary-color)] hover:bg-opacity-30'

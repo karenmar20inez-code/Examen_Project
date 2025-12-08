@@ -44,7 +44,7 @@ function ProfileForm({ onSubmit, initialData }) {
     return (
       <div className="card max-w-4xl mx-auto" data-name="profile-form" data-file="components/ProfileForm.js">
         <div className="mb-6">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent mb-2">Perfil Profesional</h2>
+          <h2 className="text-3xl font-bold text-[var(--primary-color)] mb-2">Perfil Profesional</h2>
           <p className="text-[var(--text-secondary)]">Completa tu información para recibir recomendaciones personalizadas</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-6">

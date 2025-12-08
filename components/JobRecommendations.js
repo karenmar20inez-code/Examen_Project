@@ -20,7 +20,7 @@ function JobRecommendations({ userData, searchQuery }) {
     return (
       <div data-name="job-recommendations" data-file="components/JobRecommendations.js">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent mb-2">Empleos Recomendados</h2>
+          <h2 className="text-3xl font-bold text-[var(--primary-color)] mb-2">Empleos Recomendados</h2>
           <p className="text-[var(--text-secondary)]">Encuentra oportunidades perfectas para tu perfil</p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
@@ -31,7 +31,7 @@ function JobRecommendations({ userData, searchQuery }) {
                   <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2">{job.title}</h3>
                   <p className="text-[var(--text-secondary)] text-sm">{job.field}</p>
                 </div>
-                <div className="flex items-center gap-2 bg-[var(--accent-color)] bg-opacity-10 text-[var(--accent-color)] px-3 py-1 rounded-full text-sm font-bold border-2 border-[var(--accent-color)]">
+                <div className="flex items-center gap-2 bg-blue-100 text-[var(--primary-color)] px-3 py-1 rounded-full text-sm font-bold border-2 border-[var(--primary-color)]">
                   <div className="icon-check-circle text-base"></div>
                   {job.match}%
                 </div>
@@ -39,7 +39,7 @@ function JobRecommendations({ userData, searchQuery }) {
               <p className="text-[var(--text-secondary)] mb-4">{job.description}</p>
               <div className="flex flex-wrap gap-2">
                 {job.skills.map((skill, idx) => (
-                  <span key={idx} className="bg-[var(--secondary-color)] text-[var(--text-primary)] px-3 py-1 rounded-full text-sm font-medium border border-[var(--secondary-color)]">
+                  <span key={idx} className="bg-blue-100 text-[var(--primary-color)] px-3 py-1 rounded-full text-sm font-medium border border-blue-200">
                     {skill}
                   </span>
                 ))}

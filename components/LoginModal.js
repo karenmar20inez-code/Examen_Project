@@ -24,7 +24,7 @@ function LoginModal({ onClose, onLogin }) {
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" data-name="login-modal" data-file="components/LoginModal.js">
         <div className="bg-[var(--bg-primary)] rounded-xl shadow-2xl max-w-md w-full p-8">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-[var(--primary-color)] to-[var(--accent-color)] bg-clip-text text-transparent">Iniciar Sesión</h2>
+            <h2 className="text-2xl font-bold text-[var(--primary-color)]">Iniciar Sesión</h2>
             <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-lg transition-all">
               <div className="icon-x text-xl text-[var(--text-secondary)]"></div>
             </button>
