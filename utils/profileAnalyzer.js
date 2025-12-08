@@ -19,6 +19,9 @@ function generateCVData(userData) {
   
   return {
     name: userData.name,
+    email: userData.email || '',
+    phone: userData.phone || '',
+    address: userData.address || '',
     title: 'Profesional en Desarrollo',
     objectives: userData.objectives,
     skills,

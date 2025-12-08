@@ -8,12 +8,19 @@ function Sidebar({ isOpen, currentView, onViewChange, hasProfile }) {
     ];
 
     return (
-      <aside 
-        className={`fixed left-0 top-[73px] h-[calc(100vh-73px)] bg-[var(--bg-primary)] border-r border-[var(--border-color)] transition-transform duration-300 z-40 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
-        style={{ width: 'var(--sidebar-width)' }}
-        data-name="sidebar" 
-        data-file="components/Sidebar.js"
-      >
+      <>
+        {isOpen && (
+          <div 
+            className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden top-[73px]"
+            onClick={() => onViewChange(currentView)}
+          />
+        )}
+        <aside 
+          className={`fixed left-0 top-[73px] h-[calc(100vh-73px)] bg-[var(--bg-primary)] border-r border-[var(--border-color)] transition-transform duration-300 z-40 ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+          style={{ width: 'var(--sidebar-width)' }}
+          data-name="sidebar" 
+          data-file="components/Sidebar.js"
+        >
         <nav className="p-4">
           <ul className="space-y-2">
             {menuItems.map(item => (
@@ -36,7 +43,8 @@ function Sidebar({ isOpen, currentView, onViewChange, hasProfile }) {
             ))}
           </ul>
         </nav>
-      </aside>
+        </aside>
+      </>
     );
   } catch (error) {
     console.error('Sidebar component error:', error);

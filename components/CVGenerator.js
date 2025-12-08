@@ -63,8 +63,28 @@ function CVGenerator({ userData }) {
                 </div>
               </div>
               <div className="flex-1 text-white pt-2">
-                <h1 className="text-4xl font-bold mb-2">{cvData.name}</h1>
-                <p className="text-xl text-white text-opacity-90 font-light">{cvData.title}</p>
+                <h1 className="text-4xl font-bold mb-3">{cvData.name}</h1>
+                <p className="text-xl text-white text-opacity-90 font-light mb-4">{cvData.title}</p>
+                <div className="space-y-2 text-sm">
+                  {cvData.email && (
+                    <div className="flex items-center gap-2">
+                      <div className="icon-mail text-base"></div>
+                      <span>{cvData.email}</span>
+                    </div>
+                  )}
+                  {cvData.phone && (
+                    <div className="flex items-center gap-2">
+                      <div className="icon-phone text-base"></div>
+                      <span>{cvData.phone}</span>
+                    </div>
+                  )}
+                  {cvData.address && (
+                    <div className="flex items-center gap-2">
+                      <div className="icon-map-pin text-base"></div>
+                      <span>{cvData.address}</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

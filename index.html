@@ -32,6 +32,15 @@
             --card-hover: #fff5f5;
             --sidebar-width: 280px;
         }
+
+        [data-theme="dark"] {
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #0d0d0d;
+            --border-color: #2d2d2d;
+            --card-hover: #252525;
+        }
     }
 
     @layer base {
@@ -63,6 +72,7 @@
 </head>
 <body>
     <div id="root"></div>
+    <script type="text/babel" src="components/LoginModal.js"></script>
     <script type="text/babel" src="components/TopBar.js"></script>
     <script type="text/babel" src="components/Sidebar.js"></script>
     <script type="text/babel" src="components/ProfileForm.js"></script>

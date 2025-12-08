@@ -33,18 +33,47 @@ class ErrorBoundary extends React.Component {
 function App() {
   try {
     const [currentView, setCurrentView] = React.useState('profile');
-    const [sidebarOpen, setSidebarOpen] = React.useState(true);
+    const [sidebarOpen, setSidebarOpen] = React.useState(window.innerWidth >= 1024);
     const [userData, setUserData] = React.useState(null);
     const [isLoggedIn, setIsLoggedIn] = React.useState(false);
     const [searchQuery, setSearchQuery] = React.useState('');
+    const [showLoginModal, setShowLoginModal] = React.useState(false);
+    const [darkMode, setDarkMode] = React.useState(false);
 
     React.useEffect(() => {
       const savedData = localStorage.getItem('userProfile');
+      const savedTheme = localStorage.getItem('theme');
       if (savedData) {
         setUserData(JSON.parse(savedData));
         setIsLoggedIn(true);
       }
+      if (savedTheme === 'dark') {
+        setDarkMode(true);
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     }, []);
+
+    React.useEffect(() => {
+      const handleResize = () => {
+        if (window.innerWidth < 1024) {
+          setSidebarOpen(false);
+        }
+      };
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const toggleDarkMode = () => {
+      const newMode = !darkMode;
+      setDarkMode(newMode);
+      if (newMode) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      }
+    };
 
     const handleProfileSubmit = (profileData) => {
       setUserData(profileData);
@@ -53,7 +82,15 @@ function App() {
     };
 
     const handleLogin = () => {
+      setShowLoginModal(true);
+    };
+
+    const handleLoginSubmit = (email) => {
       setIsLoggedIn(true);
+      setShowLoginModal(false);
+      if (!userData) {
+        setUserData({ email, name: email.split('@')[0] });
+      }
     };
 
     const handleLogout = () => {
@@ -65,6 +102,12 @@ function App() {
 
     return (
       <div className="min-h-screen bg-[var(--bg-secondary)]" data-name="app" data-file="app.js">
+        {showLoginModal && (
+          <LoginModal 
+            onClose={() => setShowLoginModal(false)}
+            onLogin={handleLoginSubmit}
+          />
+        )}
         <TopBar 
           userData={userData}
           isLoggedIn={isLoggedIn}
@@ -73,6 +116,8 @@ function App() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
+          darkMode={darkMode}
+          onToggleDarkMode={toggleDarkMode}
         />
         
         <div className="flex">
@@ -83,7 +128,7 @@ function App() {
             hasProfile={!!userData}
           />
           
-          <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'ml-[var(--sidebar-width)]' : 'ml-0'}`}>
+          <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'lg:ml-[var(--sidebar-width)]' : 'ml-0'}`}>
             <div className="p-8 max-w-7xl mx-auto min-h-[calc(100vh-73px-200px)]">
               {currentView === 'profile' && (
                 <ProfileForm onSubmit={handleProfileSubmit} initialData={userData} />

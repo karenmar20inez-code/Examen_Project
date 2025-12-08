@@ -2,6 +2,9 @@ function ProfileForm({ onSubmit, initialData }) {
   try {
     const [formData, setFormData] = React.useState(initialData || {
       name: '',
+      email: '',
+      phone: '',
+      address: '',
       goals: '',
       objectives: '',
       skills: '',
@@ -55,6 +58,40 @@ function ProfileForm({ onSubmit, initialData }) {
               placeholder="Ej: Juan Pérez"
             />
             {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Correo Electrónico</label>
+              <input
+                type="email"
+                value={formData.email}
+                onChange={(e) => handleChange('email', e.target.value)}
+                className="input-field"
+                placeholder="tu@email.com"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Teléfono</label>
+              <input
+                type="tel"
+                value={formData.phone}
+                onChange={(e) => handleChange('phone', e.target.value)}
+                className="input-field"
+                placeholder="+52 123 456 7890"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Dirección</label>
+            <input
+              type="text"
+              value={formData.address}
+              onChange={(e) => handleChange('address', e.target.value)}
+              className="input-field"
+              placeholder="Ciudad, País"
+            />
           </div>
 
           <div>

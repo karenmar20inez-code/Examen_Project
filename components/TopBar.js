@@ -1,4 +1,4 @@
-function TopBar({ userData, isLoggedIn, onLogin, onLogout, searchQuery, onSearchChange, onMenuToggle }) {
+function TopBar({ userData, isLoggedIn, onLogin, onLogout, searchQuery, onSearchChange, onMenuToggle, darkMode, onToggleDarkMode }) {
   try {
     return (
       <header className="bg-[var(--bg-primary)] border-b border-[var(--border-color)] sticky top-0 z-50" data-name="topbar" data-file="components/TopBar.js">
@@ -29,6 +29,13 @@ function TopBar({ userData, isLoggedIn, onLogin, onLogout, searchQuery, onSearch
           </div>
 
           <div className="flex items-center gap-4">
+            <button 
+              onClick={onToggleDarkMode}
+              className="p-2 hover:bg-[var(--secondary-color)] hover:bg-opacity-30 rounded-lg transition-all"
+              aria-label="Toggle dark mode"
+            >
+              <div className={`${darkMode ? 'icon-sun' : 'icon-moon'} text-xl text-[var(--text-primary)]`}></div>
+            </button>
             {isLoggedIn && userData ? (
               <>
                 <div className="flex items-center gap-3">
