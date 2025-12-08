@@ -2,7 +2,7 @@ function Footer({ sidebarOpen }) {
   try {
     return (
       <footer 
-        className={`bg-[var(--bg-primary)] border-t-2 border-[var(--border-color)] py-12 transition-all duration-300 ${sidebarOpen ? 'lg:ml-[var(--sidebar-width)]' : 'ml-0'}`}
+        className={`bg-[var(--bg-primary)] border-t-2 border-[var(--border-color)] py-12 transition-all duration-300 relative z-10 ${sidebarOpen ? 'lg:ml-[var(--sidebar-width)]' : 'ml-0'}`}
         data-name="footer" 
         data-file="components/Footer.js"
       >
