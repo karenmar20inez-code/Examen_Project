@@ -21,12 +21,46 @@ function ProfileForm({ onSubmit, initialData }) {
       }
     };
 
+    const validateEmail = (email) => {
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return emailRegex.test(email);
+    };
+
+    const validatePhone = (phone) => {
+      const phoneRegex = /^\+?[0-9\s\-().]{7,20}$/;
+      return phoneRegex.test(phone);
+    };
+
     const validate = () => {
       const newErrors = {};
       if (!formData.name.trim()) newErrors.name = 'El nombre es requerido';
-      if (!formData.goals.trim()) newErrors.goals = 'Las metas son requeridas';
+
+      if (!formData.email.trim()) {
+        newErrors.email = 'El correo electrónico es requerido';
+      } else if (!validateEmail(formData.email.trim())) {
+        newErrors.email = 'El formato del correo electrónico no es válido (ej: usuario@dominio.com)';
+      }
+
+      if (!formData.phone.trim()) {
+        newErrors.phone = 'El teléfono es requerido';
+      } else if (!validatePhone(formData.phone.trim())) {
+        newErrors.phone = 'El formato del teléfono no es válido (ej: +52 123 456 7890)';
+      }
+
+      if (!formData.goals.trim()) {
+        newErrors.goals = 'Las metas son requeridas';
+      } else if (formData.goals.trim().length < 10) {
+        newErrors.goals = 'Las metas deben tener al menos 10 caracteres';
+      }
+
       if (!formData.objectives.trim()) newErrors.objectives = 'Los objetivos son requeridos';
-      if (!formData.skills.trim()) newErrors.skills = 'Las habilidades son requeridas';
+
+      if (!formData.skills.trim()) {
+        newErrors.skills = 'Las habilidades son requeridas';
+      } else if (formData.skills.trim().length < 3) {
+        newErrors.skills = 'Las habilidades deben tener al menos 3 caracteres';
+      }
+
       if (!formData.development.trim()) newErrors.development = 'El desarrollo profesional es requerido';
       return newErrors;
     };
@@ -67,9 +101,10 @@ function ProfileForm({ onSubmit, initialData }) {
                 type="email"
                 value={formData.email}
                 onChange={(e) => handleChange('email', e.target.value)}
-                className="input-field"
+                className={`input-field ${errors.email ? 'border-red-500' : ''}`}
                 placeholder="tu@email.com"
               />
+              {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
             </div>
             <div>
               <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">Teléfono</label>
@@ -77,9 +112,10 @@ function ProfileForm({ onSubmit, initialData }) {
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => handleChange('phone', e.target.value)}
-                className="input-field"
+                className={`input-field ${errors.phone ? 'border-red-500' : ''}`}
                 placeholder="+52 123 456 7890"
               />
+              {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
             </div>
           </div>
 
